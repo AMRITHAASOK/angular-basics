@@ -1,0 +1,26 @@
+<div class="container bg-light my-5  border text-center p-5 shadow" style="height: auto;">
+    <h1>Angular Introduction</h1>
+  
+    <h3>  {{dataBinding}}</h3>
+    <h2>{{version}}</h2>
+    <img [src]="imgUrl" width="100px" alt="">
+    <br>
+    <!--3 event binding (html -> ts)-->
+   @if (isStatus) {
+     <button (click)="btnclick()"  class="btn btn-outline-dark my-5">Get Started</button>
+   }
+   @else {
+    <h1>Error</h1>
+   }
+    <br>
+    <!--4 event binding using $event (html -> ts)-->
+    <input (change)="getDetails($event)" type="text" name="" id="">
+    <!--5 template reference variable (html-ts) -->
+     <input type="text" #inputData (change)="getName(inputData)" >
+
+     @for (item of todos; track $index) {
+        <h1>{{item.title}}</h1>
+        <h3>{{item.completed}}</h3>
+     }
+
+</div>
